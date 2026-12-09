@@ -567,35 +567,44 @@ p { margin: 0 0 1.1em; }
 .contact-list li:last-child { border-bottom: 1px solid rgba(46, 58, 53, 0.14); }
 .contact-list strong { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); padding-top: 0.2rem; }
 
-.contact-form {
+.contact-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 1.8rem;
 }
-.contact-form label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 0.3rem; }
-.contact-form input,
-.contact-form select,
-.contact-form textarea {
-  width: 100%;
-  padding: 0.7rem 0.9rem;
-  margin-bottom: 1rem;
-  font: inherit;
-  font-size: 1rem;
-  color: var(--color-text);
+.contact-card h3 { margin-bottom: 0.6rem; }
+.contact-card > p { margin-bottom: 0.4rem; color: var(--color-muted); }
+.contact-card .check-list { margin-bottom: 1.4rem; }
+.contact-card .btn + .btn,
+.contact-card .copy-row + .btn { margin-top: 0.8rem; }
+.copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 0.6rem;
+  padding: 0.5rem 0.6rem 0.5rem 0.9rem;
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: 10px;
 }
-.contact-form textarea { resize: vertical; }
-.contact-form input:focus,
-.contact-form select:focus,
-.contact-form textarea:focus {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 1px;
+.copy-text { font-size: 0.95rem; overflow-wrap: anywhere; }
+.copy-btn {
+  flex-shrink: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  background: transparent;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  cursor: pointer;
 }
-.contact-form .btn { margin-top: 0.3rem; }
+.copy-btn:hover { background: var(--color-primary); color: #fff; }
+.copy-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -627,11 +636,7 @@ p { margin: 0 0 1.1em; }
   .section-head { margin-bottom: 1.2rem; }
   .contact-list { margin: 1rem 0; }
   .contact-list li { padding: 0.45rem 0; }
-  .contact-form { padding: 1.3rem 1.5rem; }
-  .contact-form input,
-  .contact-form select,
-  .contact-form textarea { padding: 0.55rem 0.8rem; margin-bottom: 0.7rem; }
-  .contact-form textarea { height: 5.2rem; }
+  .contact-card { padding: 1.3rem 1.5rem; }
   .fact-card { padding: 1.5rem; }
 }
 

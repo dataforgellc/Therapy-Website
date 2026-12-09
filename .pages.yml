@@ -268,6 +268,24 @@ content:
             label: Privacy note
             type: text
             description: Shown under your contact details.
+          - name: card_heading
+            label: Contact card heading
+            type: string
+            description: The white card with the Email and Call buttons.
+          - name: card_text
+            label: Contact card intro
+            type: string
+          - name: include_list
+            label: What to include in an email
+            type: string
+            list: { max: 5 }
+          - name: email_button
+            label: Email button text
+            type: string
+          - name: email_subject
+            label: Email subject line
+            type: string
+            description: Filled in automatically when someone clicks the Email button.
           - name: background
             label: Background photo
             type: image

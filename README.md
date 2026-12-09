@@ -33,7 +33,7 @@ Live site updates in ~1 minute    <──┘
 1. **GitHub Pages:** repo **Settings > Pages > Build and deployment**, set **Source** to **GitHub Actions**. The workflow in `.github/workflows/pages.yml` then builds and publishes on every push to main. Check progress in the **Actions** tab.
 2. **Pages CMS:** go to [app.pagescms.org](https://app.pagescms.org), sign in with a GitHub account that has write access to this repo, install the Pages CMS GitHub App on the repo when asked, then open the repo. It reads `.pages.yml` automatically.
 3. **Invite Nicole:** in the project, open **Collaborators > Invite collaborator** and enter her email. She gets an email link and signs in with that address. She does **not** need a GitHub account. Tip: invite a second address of your own first to see exactly what she'll see.
-4. **Contact form:** create a form at [formspree.io](https://formspree.io) and replace `[[FORMSPREE_FORM_ID]]` in the form `action` in `index.html` (this is code, so it's not in the editor). Send a test message.
+4. **Contact:** there's no form service. The contact card has an "Email me" button (opens the visitor's own email app, addressed to her), her address with a Copy button, and a Call button. All its wording is editable under **Contact**.
 
 ## For Nicole: editing the site
 
@@ -54,9 +54,9 @@ Placeholders in double square brackets are still in `content.yml`. Fill them in 
 - [x] License number (11939, from her Psychology Today profile)
 - [ ] Portrait photo (**Top of page > Portrait photo**). Until it's uploaded, a dashed "Photo goes here" box shows
 - [x] Phone: (443) 273-5333, from Psychology Today. Confirm it's her own line, not a Psychology Today forwarding number
-- [ ] Email, office hours and reply time (**Contact**)
+- [x] Email: nicoleckennedy.therapy@gmail.com
+- [ ] Office hours and reply time (**Contact**)
 - [ ] FAQ answers: involving parents in teen therapy, and cancellation policy
-- [ ] Formspree form ID (developer, step 4 above)
 - [x] Self-pay rate ($140) and payment methods
 - [ ] Confirm insurance list: which plans is she in network with *directly*? If her in-network status came through Headway, it may not apply without it. (Psychology Today also lists Kaiser as out-of-network and doesn't list Cigna.)
 - [ ] Optional: an eating disorder helpline in the footer, after confirming the number is current
@@ -64,7 +64,7 @@ Placeholders in double square brackets are still in `content.yml`. Fill them in 
 ## Things to review before going live
 
 - **Clinical wording.** The generic copy (services, concerns, steps, warning signs, FAQs) is a starting point. She should read all of it and edit it to reflect her practice and her professional board's advertising rules.
-- **Privacy.** GitHub Pages has no server, so the contact form is handled by a third-party service. A standard form service is generally not set up for protected health information, which is why the page tells people not to put health details in the form. If she wants a HIPAA-compliant contact option, look into one that offers a business associate agreement (BAA).
+- **Privacy.** There's no contact form, so messages go straight from the visitor's email to her Gmail with no third-party form service in between. Regular Gmail still isn't set up for protected health information, which is why the page asks people not to email health details. If she wants HIPAA-compliant email, Google Workspace offers a business associate agreement (BAA).
 - **Crisis numbers.** 988 and 911 are in the footer. Verify any other helpline number before adding it.
 - **Photos and text.** Use only her own photo and writing, not material from other sites.
 - **Testimonials.** This version leaves them out on purpose. Many licensing boards restrict therapist testimonials, so check her board's rules before adding any.

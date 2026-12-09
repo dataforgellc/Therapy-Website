@@ -98,9 +98,7 @@ process:
   heading: What to expect
   steps:
     - title: Reach out or book online
-      text: >-
-        Call, email, or send a message below to set up a free 15-minute
-        consultation.
+      text: Call or email me to set up a free 15-minute consultation.
     - title: Your first session
       text: >-
         We focus on your goals, background, and needs, and create a plan for how
@@ -173,22 +171,30 @@ contact:
   eyebrow: Contact
   heading: Take the next step
   intro: >-
-    Call, email, or send a message below for a free 15-minute consultation. I'll
-    reply within [[RESPONSE TIME, e.g. 1 to 2 business days]].
+    Call or email me for a free 15-minute consultation. I'll reply within
+    [[RESPONSE TIME, e.g. 1 to 2 business days]].
   phone: (443) 273-5333
-  email: "[[EMAIL ADDRESS]]"
+  email: nicoleckennedy.therapy@gmail.com
   location: Online, for clients anywhere in Maryland
   hours: "[[OFFICE HOURS, e.g. Mon to Thu, 9am to 5pm]]"
   privacy_note: >-
-    Please don't include detailed health information in this form or by email.
-    We can talk through details privately once we connect.
+    Please don't include detailed health information by email. We can talk
+    through details privately once we connect.
+  card_heading: Reach out directly
+  card_text: "It helps to mention:"
+  include_list:
+    - Whether you're a parent, an adult seeking therapy, a teen, or a provider
+    - A sentence or two about what you're looking for
+    - Good times to reach you
+  email_button: Email me
+  email_subject: Therapy inquiry
   background: /images/bg-contact-leaves.jpg
 footer:
   crisis_heading: If you or someone you know is in crisis
   crisis_text: >-
     In the U.S., call or text **988** (Suicide & Crisis Lifeline), or call
-    **911** for a medical emergency. This website and its form are not monitored
-    for emergencies.
+    **911** for a medical emergency. This website, email and voicemail are not
+    monitored for emergencies.
 seo:
   title: Nicole Kennedy, LCSW-C | Online Eating Disorder Therapy in Maryland
   description: >-

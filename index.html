@@ -266,34 +266,33 @@
           {%- endif %}
         </div>
 
-        <!--
-          FILL IN: The form action. GitHub Pages can't process forms by itself, so use a form service.
-          Formspree (formspree.io) is one option: create a form there and paste its ID below.
-          Replace [[FORMSPREE_FORM_ID]] so the line reads like action="https://formspree.io/f/abcdwxyz"
-        -->
-        <form class="contact-form reveal" action="https://formspree.io/f/[[FORMSPREE_FORM_ID]]" method="POST">
-          <label for="name">Your name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required>
+        <!-- Direct contact card. No form service: visitors email or call her directly.
+             "Email me" opens the visitor's own email app with her address and subject filled in. -->
+        {%- assign mail_subject = ct.email_subject | url_encode | replace: "+", "%20" %}
+        <div class="contact-card reveal">
+          <h3>{{ ct.card_heading | escape }}</h3>
+          {%- if ct.card_text and ct.card_text != "" %}
+          <p>{{ ct.card_text | escape }}</p>
+          {%- endif %}
+          {%- if ct.include_list.size > 0 %}
+          <ul class="check-list">
+            {%- for item in ct.include_list %}
+            <li>{{ item | escape }}</li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
 
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
-
-          <label for="phone">Phone (optional)</label>
-          <input id="phone" name="phone" type="tel" autocomplete="tel">
-
-          <label for="who">I'm reaching out as</label>
-          <select id="who" name="who">
-            <option>A parent or caregiver</option>
-            <option>An adult seeking therapy for myself</option>
-            <option>A teen (with a parent's knowledge)</option>
-            <option>A provider making a referral</option>
-          </select>
-
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" placeholder="A few words about what you're looking for"></textarea>
-
-          <button class="btn btn-block" type="submit">Send message</button>
-        </form>
+          {%- if ct.email and ct.email != "" %}
+          <a class="btn btn-block" href="mailto:{{ ct.email | escape }}?subject={{ mail_subject }}">{{ ct.email_button | escape }}</a>
+          <div class="copy-row">
+            <span class="copy-text" id="contact-email">{{ ct.email | escape }}</span>
+            <button class="copy-btn" type="button" data-copy="#contact-email" aria-label="Copy email address">Copy</button>
+          </div>
+          {%- endif %}
+          {%- if ct.phone and ct.phone != "" %}
+          <a class="btn btn-outline btn-block" href="tel:{{ phone_digits | escape }}">{{ c.hero.call_button | escape }} {{ ct.phone | escape }}</a>
+          {%- endif %}
+        </div>
 
       </div>
     </section>
