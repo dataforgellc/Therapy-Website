@@ -1,147 +1,197 @@
-# All editable website text and photos.
-# This file is edited through Pages CMS (see .pages.yml). index.html reads from it.
-# Fields marked "rich text" use Markdown: **bold**, *italics*, [link text](https://...)
-
-seo:
-  title: "Nicole Kennedy, LCSW-C | Online Eating Disorder Therapy in Maryland"
-  description: "Nicole Kennedy, LCSW-C, offers online therapy in Maryland for eating disorders, anxiety, depression, ADHD and trauma, for adolescents, adults and families. 23 years of experience. In network with major insurance plans."
-
 profile:
-  name: "Nicole Kennedy"
-  credentials: "LCSW-C"
+  name: Nicole Kennedy
+  credentials: LCSW-C
   license_number: "11939"
-
 hero:
-  eyebrow: "Licensed Clinical Social Worker"
-  lead: "Therapy for eating disorders, ADHD, anxiety, depression, and trauma, for tweens, teens, adults, couples, and families. Warm, collaborative care built on proven approaches."
+  eyebrow: Licensed Clinical Social Worker
+  lead: >-
+    Therapy for eating disorders, ADHD, anxiety, depression, and trauma, for
+    tweens, teens, adults, couples, and families. Warm, collaborative care built
+    on proven approaches.
   highlights:
-    - "Online, across Maryland"
-    - "23 years of experience"
-    - "Free 15-minute consultation"
-  book_button: "Book a free consultation"
-  call_button: "Call"
-  photo: "/images/therapist.jpg"
-  photo_alt: "Portrait of Nicole Kennedy"
-
+    - Online, across Maryland
+    - 23 years of experience
+    - Free 15-minute consultation
+  book_button: Book a free consultation
+  call_button: Call
+  photo: /images/therapist.jpg
+  photo_alt: Portrait of Nicole Kennedy
 about:
-  eyebrow: "About"
-  heading: "Hello, I'm Nicole."
-  bio: |-
-    I'm a licensed clinical social worker with more than 20 years of experience treating complex concerns, including eating disorders, trauma, and ADHD. I specialize in eating disorders and work with tweens, teens, adults, couples, and families. I also have a great deal of experience with neurodivergent clients navigating ADHD or autism alongside disordered eating.
+  eyebrow: About
+  heading: Hello, I'm Nicole.
+  bio: >-
+    I'm a licensed clinical social worker with more than 20 years of experience
+    treating complex concerns, including eating disorders, trauma, and ADHD. I
+    specialize in eating disorders and work with tweens, teens, adults, couples,
+    and families. I also have a great deal of experience with neurodivergent
+    clients navigating ADHD or autism alongside disordered eating.
 
-    You're the expert on you. I'm here to help you get back to yourself again. You're the expert on your child. I'm here to help them come back to you. My approach is egalitarian, strengths-based, and collaborative, and I draw from a number of approaches, including CBT-E, DBT, IFS and many other acronyms, because everyone deserves care that fits them.
 
-    I earned my Master of Social Work at the University of Michigan after completing my undergraduate degree in Social Work at Salisbury University. I've worked in college counseling centers, eating disorder treatment centers, and an outpatient medical clinic serving people experiencing homelessness.
-  background: "/images/bg-about-room.jpg"
-  facts_heading: "At a glance"
+    You're the expert on you. I'm here to help you get back to yourself again.
+    You're the expert on your child. I'm here to help them come back to you. My
+    approach is egalitarian, strengths-based, and collaborative, and I draw from
+    a number of approaches, including CBT-E, DBT, IFS and many other acronyms,
+    because everyone deserves care that fits them.
+
+
+    I earned my Master of Social Work at the University of Michigan after
+    completing my undergraduate degree in Social Work at Salisbury University.
+    I've worked in college counseling centers, eating disorder treatment
+    centers, and an outpatient medical clinic serving people experiencing
+    homelessness.
+  facts_heading: At a glance
   facts:
-    - label: "Licensed in"
+    - label: Licensed in
       value: "Maryland (LCSW-C), License #11939"
-    - label: "Who I see"
-      value: "Tweens, teens, adults and older adults, plus couples and families"
-    - label: "Education"
+    - label: Who I see
+      value: Tweens, teens, adults and older adults, plus couples and families
+    - label: Education
       value: |-
         MSW, University of Michigan (1998)
         Social Work, Salisbury University
-    - label: "Approaches"
-      value: "CBT and CBT-E, Family-Based Treatment, DBT, ACT, IFS, ERP, Imago, Motivational Interviewing"
-    - label: "Experience"
-      value: "23 years"
-    - label: "My style"
-      value: "Open-minded, affirming, warm. LGBTQ+ affirming and racial justice allied"
-
+    - label: Approaches
+      value: >-
+        CBT and CBT-E, Family-Based Treatment, DBT, ACT, IFS, ERP, Imago,
+        Motivational Interviewing
+    - label: Experience
+      value: 23 years
+    - label: My style
+      value: Open-minded, affirming, warm. LGBTQ+ affirming and racial justice allied
+  background: /images/bg-about-room.jpg
 help:
-  eyebrow: "How I help"
-  heading: "Care that fits you and your family"
-  background: "/images/bg-help-desk.jpg"
+  eyebrow: How I help
+  heading: Care that fits you and your family
   services:
-    - title: "Individual therapy"
-      text: "A steady, supportive space for teens and adults to work on eating disorders, anxiety, depression, ADHD, and trauma."
-      image: "/images/card-individual-journal.jpg"
-      image_alt: "An open reflection journal and a cup of coffee on a wooden table"
-    - title: "Family therapy & FBT"
-      text: "Family therapy and Family-Based Treatment for eating disorders, where parents join the team and learn how to support recovery at home. I also see couples."
-      image: "/images/card-family-meal.jpg"
-      image_alt: "A parent and child sharing breakfast at the kitchen table"
-    - title: "Online sessions"
-      text: "All sessions are 60 minutes by secure video, for clients anywhere in Maryland, so therapy fits around school, work, and family life."
-      image: "/images/card-online-sessions.jpg"
-      image_alt: "A mother and daughter looking at a laptop together at home"
+    - title: Individual therapy
+      text: >-
+        A steady, supportive space for teens and adults to work on eating
+        disorders, anxiety, depression, ADHD, and trauma.
+      image: /images/card-individual-journal.jpg
+      image_alt: An open reflection journal and a cup of coffee on a wooden table
+    - title: Family therapy & FBT
+      text: >-
+        Family therapy and Family-Based Treatment for eating disorders, where
+        parents join the team and learn how to support recovery at home. I also
+        see couples.
+      image: /images/card-family-meal.jpg
+      image_alt: A parent and child sharing breakfast at the kitchen table
+    - title: Online sessions
+      text: >-
+        All sessions are 60 minutes by secure video, for clients anywhere in
+        Maryland, so therapy fits around school, work, and family life.
+      image: /images/card-online-sessions.jpg
+      image_alt: A mother and daughter looking at a laptop together at home
   concerns:
-    - "Anorexia"
-    - "Bulimia"
-    - "Binge eating"
-    - "Anxiety"
-    - "Depression"
-    - "ADD/ADHD"
-    - "Autism & neurodivergence"
-    - "Trauma"
-    - "Family & relationship issues"
-    - "Women's issues"
-
+    - Anorexia
+    - Bulimia
+    - Binge eating
+    - Anxiety
+    - Depression
+    - ADD/ADHD
+    - Autism & neurodivergence
+    - Trauma
+    - Family & relationship issues
+    - Women's issues
+  background: /images/bg-help-desk.jpg
 process:
-  eyebrow: "Working together"
-  heading: "What to expect"
-  background: "/images/bg-process-sunlight.jpg"
+  eyebrow: Working together
+  heading: What to expect
   steps:
-    - title: "Reach out or book online"
-      text: "Call, email, or send a message below to set up a free 15-minute consultation."
-    - title: "Your first session"
-      text: "We focus on your goals, background, and needs, and create a plan for how we can best work together to achieve the life you're looking for."
-    - title: "Regular sessions"
-      text: "60-minute video sessions, with family involved as the plan calls for and coordination with your medical team."
+    - title: Reach out or book online
+      text: >-
+        Call, email, or send a message below to set up a free 15-minute
+        consultation.
+    - title: Your first session
+      text: >-
+        We focus on your goals, background, and needs, and create a plan for how
+        we can best work together to achieve the life you're looking for.
+    - title: Regular sessions
+      text: >-
+        60-minute video sessions, with family involved as the plan calls for and
+        coordination with your medical team.
   signs_heading: "For parents: signs to watch for"
   signs:
-    - "Skipping meals, rigid food rules, or cutting out food groups"
-    - "Intense focus on weight and shape, or noticeable weight change"
-    - "Eating in secret, or signs of bingeing or purging"
-    - "Compulsive exercise, or withdrawing from friends and meals"
-  emergency_note: "If your child is fainting, has chest pain, or you believe their health is in immediate danger, call 911 or go to the nearest emergency room."
-
+    - Skipping meals, rigid food rules, or cutting out food groups
+    - Intense focus on weight and shape, or noticeable weight change
+    - Eating in secret, or signs of bingeing or purging
+    - Compulsive exercise, or withdrawing from friends and meals
+  emergency_note: >-
+    If your child is fainting, has chest pain, or you believe their health is in
+    immediate danger, call 911 or go to the nearest emergency room.
+  background: /images/bg-process-sunlight.jpg
 fees:
-  eyebrow: "Insurance & questions"
-  heading: "Insurance and common questions"
-  insurance_heading: "Insurance"
+  eyebrow: Insurance & questions
+  heading: Insurance and common questions
+  insurance_heading: Insurance
   insurance_intro: "I'm in network with:"
   plans:
-    - "Aetna"
-    - "Ascension Health Plan"
-    - "CareFirst BlueCross BlueShield"
-    - "Carelon Behavioral Health"
-    - "Cigna"
-    - "Curative"
-    - "Kaiser Permanente of the Mid-Atlantic"
-  insurance_note: |-
-    Your cost depends on your plan. Call or email me and I'm happy to help you check your coverage.
+    - Aetna
+    - Ascension Health Plan
+    - CareFirst BlueCross BlueShield
+    - Carelon Behavioral Health
+    - Cigna
+    - Curative
+    - Kaiser Permanente of the Mid-Atlantic
+  insurance_note: >-
+    Your cost depends on your plan. Call or email me and I'm happy to help you
+    check your coverage.
 
-    **Self-pay:** $140 per session. I accept ACH bank transfer, Visa, Mastercard, American Express, Discover, and HSA cards.
+
+    **Self-pay:** $140 per session. I accept ACH bank transfer, Visa,
+    Mastercard, American Express, Discover, and HSA cards.
   faqs:
-    - question: "Will I be involved in my teen's therapy?"
-      answer: "[[ANSWER IN HER WORDS: how parents are involved, and how confidentiality works for teens. e.g. \"Parents are involved at the beginning and as needed, while teens keep a private space for some of the work.\"]]"
-    - question: "Do you offer online sessions?"
-      answer: "Yes. All of my sessions are online, by secure video, for clients located in Maryland."
-    - question: "How long does treatment take?"
-      answer: "It varies from person to person. Recovery is often a process of months or longer, and we'll review progress together along the way."
-    - question: "What is your cancellation policy?"
-      answer: "[[CANCELLATION POLICY, e.g. \"Please give 24 hours' notice to avoid a late-cancellation fee.\"]]"
-    - question: "Do you offer a free consultation?"
-      answer: "Yes. Call or email for a free 15-minute consultation, so we can see whether we're a good fit before you book."
-    - question: "Do you work with adults too?"
-      answer: "Yes. I work with tweens, teens, adults, couples, and families, for eating disorders as well as anxiety, depression, ADHD, and trauma."
-    - question: "Do you take insurance?"
-      answer: "Yes. I'm in network with the plans listed here. Call or email me and I can help you check your coverage and estimated cost."
-
+    - question: Will I be involved in my teen's therapy?
+      answer: >-
+        [[ANSWER IN HER WORDS: how parents are involved, and how confidentiality
+        works for teens. e.g. "Parents are involved at the beginning and as
+        needed, while teens keep a private space for some of the work."]]
+    - question: Do you offer online sessions?
+      answer: >-
+        Yes. All of my sessions are online, by secure video, for clients located
+        in Maryland.
+    - question: How long does treatment take?
+      answer: >-
+        It varies from person to person. Recovery is often a process of months
+        or longer, and we'll review progress together along the way.
+    - question: What is your cancellation policy?
+      answer: >-
+        \[\[CANCELLATION POLICY, e.g. "Please give 24 hours' notice to avoid a
+        late-cancellation fee c:."\]\]
+    - question: Do you offer a free consultation?
+      answer: >-
+        Yes. Call or email for a free 15-minute consultation, so we can see
+        whether we're a good fit before you book.
+    - question: Do you work with adults too?
+      answer: >-
+        Yes. I work with tweens, teens, adults, couples, and families, for
+        eating disorders as well as anxiety, depression, ADHD, and trauma.
+    - question: Do you take insurance?
+      answer: >-
+        Yes. I'm in network with the plans listed here. Call or email me and I
+        can help you check your coverage and estimated cost.
 contact:
-  eyebrow: "Contact"
-  heading: "Take the next step"
-  intro: "Call, email, or send a message below for a free 15-minute consultation. I'll reply within [[RESPONSE TIME, e.g. 1 to 2 business days]]."
-  phone: "(443) 273-5333"
+  eyebrow: Contact
+  heading: Take the next step
+  intro: >-
+    Call, email, or send a message below for a free 15-minute consultation. I'll
+    reply within [[RESPONSE TIME, e.g. 1 to 2 business days]].
+  phone: (443) 273-5333
   email: "[[EMAIL ADDRESS]]"
-  location: "Online, for clients anywhere in Maryland"
+  location: Online, for clients anywhere in Maryland
   hours: "[[OFFICE HOURS, e.g. Mon to Thu, 9am to 5pm]]"
-  privacy_note: "Please don't include detailed health information in this form or by email. We can talk through details privately once we connect."
-  background: "/images/bg-contact-leaves.jpg"
-
+  privacy_note: >-
+    Please don't include detailed health information in this form or by email.
+    We can talk through details privately once we connect.
+  background: /images/bg-contact-leaves.jpg
 footer:
-  crisis_heading: "If you or someone you know is in crisis"
-  crisis_text: "In the U.S., call or text **988** (Suicide & Crisis Lifeline), or call **911** for a medical emergency. This website and its form are not monitored for emergencies."
+  crisis_heading: If you or someone you know is in crisis
+  crisis_text: >-
+    In the U.S., call or text **988** (Suicide & Crisis Lifeline), or call
+    **911** for a medical emergency. This website and its form are not monitored
+    for emergencies.
+seo:
+  title: Nicole Kennedy, LCSW-C | Online Eating Disorder Therapy in Maryland
+  description: >-
+    Nicole Kennedy, LCSW-C, offers online therapy in Maryland for eating
+    disorders, anxiety, depression, ADHD and trauma, for adolescents, adults and
+    families. 23 years of experience. In network with major insurance plans.
