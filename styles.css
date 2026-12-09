@@ -238,6 +238,42 @@ p { margin: 0 0 1.1em; }
 .section-head { text-align: center; max-width: 720px; margin: 0 auto 2.2rem; }
 .section-head h2 { margin-bottom: 0; }
 
+/* Panels with a bright background photo. The photo fills the panel and the text sits on frosted white "glass" panels. */
+.panel-photo { position: relative; overflow: hidden; }
+.panel-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.panel-photo > .container { position: relative; z-index: 1; }
+
+/* A soft warm wash over every background photo, so photos from different sources feel like one set
+   and the frosted text panels always stand out. */
+.panel-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(160deg, rgba(253, 250, 246, 0.35) 0%, rgba(230, 238, 232, 0.25) 55%, rgba(239, 211, 208, 0.22) 100%);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  box-shadow: 0 10px 34px rgba(30, 50, 42, 0.16);
+  padding: 2rem 2.2rem;
+}
+.glass > :last-child { margin-bottom: 0; }
+.section-head.glass { padding: 1.4rem 2rem; margin-bottom: 1.6rem; }
+.tag-list.glass { padding: 1rem 1.4rem; border-radius: 28px; margin-top: 1.6rem; }
+
 /* Scroll-in animation. Only active when JavaScript is running (see the <script> in <head>). */
 .js .reveal {
   opacity: 0;
@@ -249,6 +285,7 @@ p { margin: 0 0 1.1em; }
 
 /* ---------- Hero ---------- */
 .panel-hero {
+  overflow: hidden; /* keeps the tilted shapes behind her photo from causing sideways scrolling */
   background:
     radial-gradient(circle at 85% 15%, rgba(219, 232, 239, 0.7), transparent 45%),
     radial-gradient(circle at 8% 90%, rgba(239, 211, 208, 0.45), transparent 40%),
@@ -299,17 +336,27 @@ p { margin: 0 0 1.1em; }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 
-/* Her photo: an arch-shaped frame with a soft shape behind it */
+/* Her photo: a softly rounded frame with two tilted pastel shapes peeking out behind it */
 .hero-photo { position: relative; display: flex; justify-content: center; }
-.photo-shape {
+.photo-shape,
+.photo-shape::after {
   position: absolute;
-  width: 86%;
-  aspect-ratio: 1;
-  right: -4%;
-  bottom: -6%;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-blush), var(--color-sky));
-  opacity: 0.85;
+  border-radius: 44px;
+}
+.photo-shape {
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 4 / 5;
+  background: var(--color-blush);
+  opacity: 0.9;
+  transform: rotate(5deg) translate(14px, 6px);
+}
+.photo-shape::after {
+  content: "";
+  inset: 0;
+  background: var(--color-sky);
+  transform: rotate(-9deg) translate(-8px, 4px);
+  z-index: -1;
 }
 .photo-frame {
   position: relative;
@@ -318,7 +365,7 @@ p { margin: 0 0 1.1em; }
   max-width: 400px;
   aspect-ratio: 4 / 5;
   margin: 0;
-  border-radius: 999px 999px var(--radius) var(--radius);
+  border-radius: 40px;
   overflow: hidden;
   background: var(--color-surface);
   box-shadow: var(--shadow);
@@ -386,13 +433,17 @@ p { margin: 0 0 1.1em; }
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+.card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(46, 58, 53, 0.14); }
 .card-img {
   width: 100%;
   aspect-ratio: 2 / 1;
   object-fit: cover;
   background: var(--color-sand);
+  transition: transform 0.5s ease;
 }
+.card:hover .card-img { transform: scale(1.04); }
 .card-body { padding: 1.4rem 1.6rem 1.6rem; }
 .card-body h3 { margin-bottom: 0.35rem; }
 .card-body p { margin: 0; color: var(--color-muted); font-size: 0.98rem; }
@@ -450,6 +501,12 @@ p { margin: 0 0 1.1em; }
 }
 
 /* ---------- Fees & FAQ ---------- */
+#fees {
+  background:
+    radial-gradient(circle at 92% 10%, rgba(219, 232, 239, 0.55), transparent 40%),
+    radial-gradient(circle at 5% 95%, rgba(230, 238, 232, 0.8), transparent 45%),
+    var(--color-bg);
+}
 .fees-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -560,6 +617,22 @@ p { margin: 0 0 1.1em; }
 .footer-bottom p { margin-bottom: 0.4rem; }
 .small { font-size: 0.85rem; color: #aebbb5; }
 
+/* ---------- Short laptop windows: tighten spacing so each panel still fits on one screen ---------- */
+@media (min-width: 901px) and (max-height: 800px) {
+  .panel { padding: 1.5rem 0; }
+  .glass { padding: 1.4rem 1.8rem; }
+  .section-head.glass { padding: 1rem 1.6rem; margin-bottom: 1.2rem; }
+  .section-head { margin-bottom: 1.2rem; }
+  .contact-list { margin: 1rem 0; }
+  .contact-list li { padding: 0.45rem 0; }
+  .contact-form { padding: 1.3rem 1.5rem; }
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea { padding: 0.55rem 0.8rem; margin-bottom: 0.7rem; }
+  .contact-form textarea { height: 5.2rem; }
+  .fact-card { padding: 1.5rem; }
+}
+
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 900px) {
   .hero-grid,
@@ -601,6 +674,8 @@ p { margin: 0 0 1.1em; }
 @media (max-width: 560px) {
   .facts div,
   .contact-list li { grid-template-columns: 1fr; gap: 0.1rem; }
+  .glass { padding: 1.5rem 1.4rem; }
+  .section-head.glass { padding: 1.2rem 1.3rem; }
   .hero-actions .btn { width: 100%; }
 }
 

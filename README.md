@@ -81,11 +81,15 @@ To remove a panel, delete everything from its `<section ...>` to the matching `<
 
 ## Stock photos
 
-Only the three service cards use stock photos, from [Pexels](https://www.pexels.com), linked directly so they need an internet connection to display. Her own photo spot is intentionally empty.
+Free stock photos (Unsplash and Pexels) are saved in the `images/` folder, so they don't depend on another site staying up. Her own photo spot is intentionally empty.
 
-- **To swap one:** in `index.html`, change the `src` of that `<img>`. Or download a photo into an `images/` folder and point `src` at `images/yourfile.jpg`. Hosting the files in your repo is more reliable long term than linking to Pexels.
-- **To remove them:** delete the `<img class="card-img" ...>` line from a card.
-- **Credits:** Pexels doesn't require attribution. The photographers are listed in an HTML comment above the footer in `index.html`.
+- **Panel backgrounds:** About (bright, calm living room), How I help (notebook and tea on a wooden table), Working together (sunlight on a sofa) and Contact (sunlit leaves). Each is the `<img class="panel-bg">` at the top of its panel. A soft warm tint (`.panel-photo::after` in `styles.css`) sits over every background, and the text sits on frosted white panels (`class="glass"`) so it stays readable.
+- **Service cards:** reflection journal (Individual therapy), parent and child at breakfast (Family-based treatment), mother and daughter at a laptop (Online sessions).
+- **To swap one:** save a new photo into `images/` and change the `src` of that `<img>`. Pick calm, bright, landscape photos for backgrounds.
+- **To remove a panel background:** delete its `<img class="panel-bg" ...>` line. The panel falls back to a soft green or beige color.
+- **To remove a card photo:** delete the `<img class="card-img" ...>` line from a card.
+- The "Fees & FAQs" panel has no photo on purpose so the prices and answers are easy to read.
+- **Credits:** attribution isn't required, but the sources are listed in an HTML comment above the footer in `index.html`.
 
 ## Adjusting the scrolling
 
