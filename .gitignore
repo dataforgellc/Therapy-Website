@@ -1,0 +1,7 @@
+# Jekyll local build output
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+vendor/
+.bundle/

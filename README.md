@@ -7,7 +7,7 @@ A one-page site for Nicole Kennedy, LCSW-C, hosted on GitHub Pages. Nicole edits
 ```
 Nicole edits in Pages CMS  ──>  saves to _data/content.yml (a commit on main)
                                      │
-GitHub Pages rebuilds with Jekyll  <─┘  index.html is filled in from content.yml
+GitHub Actions builds with Jekyll <─┘  index.html is filled in from content.yml
                                      │
 Live site updates in ~1 minute    <──┘
 ```
@@ -19,6 +19,8 @@ Live site updates in ~1 minute    <──┘
 | `index.html` | The page template (layout and markup). Pulls text from `content.yml` using Liquid tags like `{{ c.about.heading }}` |
 | `_includes/img.html` | Small helper that turns `/images/x.jpg` into a relative path, so images work with or without a custom domain |
 | `_config.yml` | Jekyll settings. Keeps `README.md`, `intro.md` and `Tharepist Websites/` off the public site |
+| `.github/workflows/pages.yml` | Builds and publishes the site on every push to main (including her saves) |
+| `Gemfile`, `Gemfile.lock`, `.ruby-version` | Ruby and Jekyll versions, shared by the local preview and the live build |
 | `styles.css` | Colors, fonts, layout, scroll behavior. Colors and fonts are at the top in `:root` |
 | `script.js` | Mobile menu, scroll animations, side dots, footer year |
 | `admin/index.html` | Shortcut: `yoursite/admin` redirects to the Pages CMS editor |
@@ -28,7 +30,7 @@ Live site updates in ~1 minute    <──┘
 
 ## One-time setup (developer)
 
-1. **GitHub Pages:** repo **Settings > Pages**, source "Deploy from a branch", branch `main`, folder `/ (root)`. GitHub builds Jekyll automatically, so you don't need a build step or Actions workflow.
+1. **GitHub Pages:** repo **Settings > Pages > Build and deployment**, set **Source** to **GitHub Actions**. The workflow in `.github/workflows/pages.yml` then builds and publishes on every push to main. Check progress in the **Actions** tab.
 2. **Pages CMS:** go to [app.pagescms.org](https://app.pagescms.org), sign in with a GitHub account that has write access to this repo, install the Pages CMS GitHub App on the repo when asked, then open the repo. It reads `.pages.yml` automatically.
 3. **Invite Nicole:** in the project, open **Collaborators > Invite collaborator** and enter her email. She gets an email link and signs in with that address. She does **not** need a GitHub account. Tip: invite a second address of your own first to see exactly what she'll see.
 4. **Contact form:** create a form at [formspree.io](https://formspree.io) and replace `[[FORMSPREE_FORM_ID]]` in the form `action` in `index.html` (this is code, so it's not in the editor). Send a test message.
@@ -70,7 +72,9 @@ Placeholders in double square brackets are still in `content.yml`. Fill them in 
 - **Adding an editable field:** add the value to `_data/content.yml`, use it in `index.html` (e.g. `{{ c.contact.heading | escape }}`), and add a matching field to `.pages.yml`. A key that isn't in `.pages.yml` may be dropped the next time she saves, so add all three.
 - **Plain vs formatted text:** `string`/`text` fields are output with `| escape`. `rich-text` fields are stored as Markdown and output with `| markdownify`.
 - **Removing a panel:** delete its `<section>` in `index.html`, its links in the nav and in `<nav class="dots">`, and its section in `.pages.yml` and `content.yml`.
-- **Previewing locally:** opening `index.html` directly shows raw `{{ }}` tags, because Jekyll has to build it. Either push and check the live site, or install Ruby and run `gem install bundler jekyll`, then `jekyll serve` and open http://localhost:4000.
+- **Previewing locally:** opening `index.html` directly shows raw `{{ }}` tags, because Jekyll has to build it. With Ruby installed ([RubyInstaller](https://rubyinstaller.org), "with Devkit"), run `bundle install` once, then `bundle exec jekyll serve` and open http://localhost:4000. It rebuilds whenever you save a file (restart it after editing `_config.yml`).
+- **Local and live builds match:** both use the Ruby version in `.ruby-version` and the gem versions in `Gemfile.lock`. To update everything, run `bundle update`, check the preview, then commit `Gemfile.lock`. To move to a newer Ruby, install it and change `.ruby-version`. (We don't use GitHub's built-in Pages builder or the `github-pages` gem, which are stuck on Jekyll 3.10 and Ruby 3.x.)
+- **Liquid gotcha:** variables set inside `_includes/` files are shared with the whole page, so give them unique names (e.g. `img_path`, not `p`).
 - **Front matter:** the `---` lines at the top of `index.html` must stay. Without them GitHub Pages serves the template unprocessed.
 
 ## Stock photos

@@ -1,6 +1,11 @@
-# GitHub Pages builds this site with Jekyll. index.html is filled in from _data/content.yml.
-# Keep working notes and docs out of the published site.
+# Jekyll settings. index.html is filled in from _data/content.yml.
+# The site is built by .github/workflows/pages.yml (live) and `bundle exec jekyll serve` (local).
 markdown: kramdown
+kramdown:
+  input: GFM
+
+# Keep working notes and docs out of the published site
+# (Gemfile, Gemfile.lock and vendor/ are excluded by Jekyll automatically)
 exclude:
   - README.md
   - intro.md
