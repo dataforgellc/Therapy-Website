@@ -1,0 +1,1 @@
+{%- comment -%}Outputs an image path from the CMS ("/images/x.jpg") as a relative path ("images/x.jpg"), so it works on a custom domain or under /Therapy-Website/.{%- endcomment -%}{%- assign p = include.path | default: "" -%}{%- assign first = p | slice: 0 -%}{%- if first == "/" -%}{{ p | slice: 1, 1000 }}{%- else -%}{{ p }}{%- endif -%}

@@ -1,3 +1,8 @@
+---
+# Jekyll front matter: keep these two lines. They tell GitHub Pages to fill this page in from _data/content.yml.
+---
+{%- assign c = site.data.content -%}
+{%- assign p = c.profile -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,8 +12,9 @@
   <!-- Lets the CSS know JavaScript is running, so scroll animations only apply when they can actually play. -->
   <script>document.documentElement.classList.add("js");</script>
 
-  <title>Nicole Kennedy, LCSW-C | Online Eating Disorder Therapy in Maryland</title>
-  <meta name="description" content="Nicole Kennedy, LCSW-C, offers online therapy in Maryland for eating disorders, anxiety, depression, ADHD and trauma, for adolescents, adults and families. 23 years of experience. In network with major insurance plans.">
+  <!-- All text and photos on this page come from _data/content.yml, which the client edits through Pages CMS. Change the layout here; change the words there. -->
+  <title>{{ c.seo.title | escape }}</title>
+  <meta name="description" content="{{ c.seo.description | escape }}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +28,7 @@
   <!-- ============ HEADER / NAV ============ -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top">Nicole Kennedy</a>
+      <a class="brand" href="#top">{{ p.name | escape }}</a>
 
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
@@ -51,35 +57,38 @@
   <main id="main">
 
     <!-- ============ PANEL 1: HER, FRONT AND CENTER ============ -->
+    {%- assign h = c.hero %}
     <section class="panel panel-hero" id="top">
       <div class="container hero-grid">
 
         <div class="hero-copy">
-          <p class="eyebrow reveal">Licensed Clinical Social Worker</p>
-          <h1 class="reveal">Nicole Kennedy<span class="creds">LCSW-C</span></h1>
-          <p class="hero-lead reveal">
-            Eating disorder therapy for adolescents, adults, and families, with care that is warm, collaborative, and grounded in evidence.
-          </p>
+          <p class="eyebrow reveal">{{ h.eyebrow | escape }}</p>
+          <h1 class="reveal">{{ p.name | escape }}<span class="creds">{{ p.credentials | escape }}</span></h1>
+          <p class="hero-lead reveal">{{ h.lead | escape }}</p>
 
+          {%- if h.highlights.size > 0 %}
           <ul class="pill-list reveal">
-            <li>Online, across Maryland</li>
-            <li>23 years of experience</li>
-            <li>Accepting new clients</li>
+            {%- for item in h.highlights %}
+            <li>{{ item | escape }}</li>
+            {%- endfor %}
           </ul>
+          {%- endif %}
 
           <div class="hero-actions reveal">
-            <a class="btn" href="https://care.headway.co/providers/nicole-kennedy-2" target="_blank" rel="noopener">Book a session</a>
-            <a class="btn btn-outline" href="#contact">Send a message</a>
+            <a class="btn" href="{{ p.booking_url | escape }}" target="_blank" rel="noopener">{{ h.book_button | escape }}</a>
+            <a class="btn btn-outline" href="#contact">{{ h.message_button | escape }}</a>
           </div>
         </div>
 
-        <!-- HER PHOTO: add her portrait at images/therapist.jpg (roughly 4:5, e.g. 800 x 1000 px).
-             Until then this shows a dashed "Photo goes here" box. -->
+        <!-- HER PHOTO: uploaded through Pages CMS (Top of page > Portrait photo), roughly 4:5, e.g. 800 x 1000 px.
+             Until it exists this shows a dashed "Photo goes here" box. -->
         <div class="hero-photo reveal">
           <div class="photo-shape" aria-hidden="true"></div>
           <figure class="photo-frame">
-            <img src="images/therapist.jpg" alt="Portrait of Nicole Kennedy" onerror="this.remove()">
-            <span class="photo-fallback">Photo goes here<br><small>images/therapist.jpg</small></span>
+            {%- if h.photo and h.photo != "" %}
+            <img src="{% include img.html path=h.photo %}" alt="{{ h.photo_alt | escape }}" onerror="this.remove()">
+            {%- endif %}
+            <span class="photo-fallback">Photo goes here<br><small>Upload it in the site editor</small></span>
           </figure>
         </div>
 
@@ -87,29 +96,27 @@
     </section>
 
     <!-- ============ PANEL 2: ABOUT ============ -->
-    <!-- Background photos on panels 2, 3, 4 and 6 are free stock photos saved in images/. To swap one, change the src of the <img class="panel-bg">. -->
+    {%- assign a = c.about %}
     <section class="panel panel-photo bg-sage" id="about">
-      <img class="panel-bg" src="images/bg-about-room.jpg" alt="" loading="lazy" onerror="this.remove()">
+      {%- if a.background and a.background != "" %}
+      <img class="panel-bg" src="{% include img.html path=a.background %}" alt="" loading="lazy" onerror="this.remove()">
+      {%- endif %}
       <div class="container about-grid">
 
         <div class="glass">
-          <p class="eyebrow reveal">About</p>
-          <h2 class="reveal">Hello, I'm Nicole.</h2>
-          <!-- Adapted from her Headway profile into first person. She should review the wording. -->
-          <p class="reveal">I'm a licensed clinical social worker with more than 20 years of experience treating complex concerns, including eating disorders, trauma, and ADHD. I work with adolescents, adults, and families.</p>
-          <p class="reveal">My approach is egalitarian, strengths-based, and collaborative. You are the expert on you. I show up to both learn and teach, and I'm committed to helping you get better, whatever that looks like for you. I draw from a number of approaches, including CBT-E, DBT, IFS and many other acronyms, because everyone has different needs and deserves a tailored approach.</p>
-          <p class="reveal">I earned my Master of Social Work at the University of Michigan after completing my undergraduate degree in Social Work at Salisbury University. I've worked in college counseling centers, eating disorder treatment centers, and an outpatient medical clinic.</p>
+          <p class="eyebrow reveal">{{ a.eyebrow | escape }}</p>
+          <h2 class="reveal">{{ a.heading | escape }}</h2>
+          <div class="rich reveal">
+            {{ a.bio | markdownify }}
+          </div>
         </div>
 
-        <aside class="fact-card reveal" aria-label="At a glance">
-          <h3>At a glance</h3>
+        <aside class="fact-card reveal" aria-label="{{ a.facts_heading | escape }}">
+          <h3>{{ a.facts_heading | escape }}</h3>
           <dl class="facts">
-            <div><dt>Licensed in</dt><dd>Maryland (LCSW-C), License #[[LICENSE NUMBER]]</dd></div>
-            <div><dt>Ages served</dt><dd>Adolescents and adults, plus parents and families</dd></div>
-            <div><dt>Education</dt><dd>MSW, University of Michigan<br>Social Work, Salisbury University</dd></div>
-            <div><dt>Approaches</dt><dd>CBT and CBT-E, Family-Based Treatment, DBT, ACT, IFS, ERP, Motivational Interviewing</dd></div>
-            <div><dt>Experience</dt><dd>23 years</dd></div>
-            <div><dt>My style</dt><dd>Open-minded, affirming, warm</dd></div>
+            {%- for f in a.facts %}
+            <div><dt>{{ f.label | escape }}</dt><dd>{{ f.value | strip | escape | newline_to_br }}</dd></div>
+            {%- endfor %}
           </dl>
         </aside>
 
@@ -117,172 +124,144 @@
     </section>
 
     <!-- ============ PANEL 3: HOW I HELP ============ -->
+    {%- assign hp = c.help %}
     <section class="panel panel-photo bg-sand" id="help">
-      <img class="panel-bg" src="images/bg-help-desk.jpg" alt="" loading="lazy" onerror="this.remove()">
+      {%- if hp.background and hp.background != "" %}
+      <img class="panel-bg" src="{% include img.html path=hp.background %}" alt="" loading="lazy" onerror="this.remove()">
+      {%- endif %}
       <div class="container">
         <div class="section-head glass">
-          <p class="eyebrow reveal">How I help</p>
-          <h2 class="reveal">Care that fits you and your family</h2>
+          <p class="eyebrow reveal">{{ hp.eyebrow | escape }}</p>
+          <h2 class="reveal">{{ hp.heading | escape }}</h2>
         </div>
 
         <div class="card-grid">
+          {%- for s in hp.services %}
           <article class="card reveal">
-            <img class="card-img" src="images/card-individual-journal.jpg" alt="An open reflection journal and a cup of coffee on a wooden table" loading="lazy" onerror="this.remove()">
+            {%- if s.image and s.image != "" %}
+            <img class="card-img" src="{% include img.html path=s.image %}" alt="{{ s.image_alt | escape }}" loading="lazy" onerror="this.remove()">
+            {%- endif %}
             <div class="card-body">
-              <h3>Individual therapy</h3>
-              <p>A steady, supportive space for teens and adults to work on eating disorders, anxiety, depression, ADHD, and trauma.</p>
+              <h3>{{ s.title | escape }}</h3>
+              <p>{{ s.text | escape }}</p>
             </div>
           </article>
-          <article class="card reveal">
-            <img class="card-img" src="images/card-family-meal.jpg" alt="A parent and child sharing breakfast at the kitchen table" loading="lazy" onerror="this.remove()">
-            <div class="card-body">
-              <h3>Family therapy &amp; FBT</h3>
-              <p>Family therapy and Family-Based Treatment for eating disorders, where parents join the team and learn how to support recovery at home.</p>
-            </div>
-          </article>
-          <article class="card reveal">
-            <img class="card-img" src="images/card-online-sessions.jpg" alt="A mother and daughter looking at a laptop together at home" loading="lazy" onerror="this.remove()">
-            <div class="card-body">
-              <h3>Online sessions</h3>
-              <p>All sessions are 60 minutes by secure video, for clients anywhere in Maryland, so therapy fits around school, work, and family life.</p>
-            </div>
-          </article>
+          {%- endfor %}
         </div>
 
-        <!-- From her Headway specialties, with anorexia, bulimia and binge eating spelled out for search. She should confirm. -->
+        {%- if hp.concerns.size > 0 %}
         <ul class="tag-list glass reveal" aria-label="Concerns I commonly work with">
-          <li>Anorexia</li>
-          <li>Bulimia</li>
-          <li>Binge eating</li>
-          <li>Anxiety</li>
-          <li>Depression</li>
-          <li>ADD/ADHD</li>
-          <li>Trauma</li>
-          <li>Family &amp; relationship issues</li>
-          <li>Women's issues</li>
+          {%- for t in hp.concerns %}
+          <li>{{ t | escape }}</li>
+          {%- endfor %}
         </ul>
+        {%- endif %}
       </div>
     </section>
 
     <!-- ============ PANEL 4: WORKING TOGETHER ============ -->
+    {%- assign pr = c.process %}
     <section class="panel panel-photo bg-sand" id="process">
-      <img class="panel-bg" src="images/bg-process-sunlight.jpg" alt="" loading="lazy" onerror="this.remove()">
+      {%- if pr.background and pr.background != "" %}
+      <img class="panel-bg" src="{% include img.html path=pr.background %}" alt="" loading="lazy" onerror="this.remove()">
+      {%- endif %}
       <div class="container process-grid">
 
         <div class="glass">
-          <p class="eyebrow reveal">Working together</p>
-          <h2 class="reveal">What to expect</h2>
+          <p class="eyebrow reveal">{{ pr.eyebrow | escape }}</p>
+          <h2 class="reveal">{{ pr.heading | escape }}</h2>
           <ol class="steps">
+            {%- for s in pr.steps %}
             <li class="reveal">
-              <span class="step-num">1</span>
-              <div><h3>Reach out or book online</h3><p>Send a message below, or <a href="https://care.headway.co/providers/nicole-kennedy-2" target="_blank" rel="noopener">book a session directly through Headway</a>.</p></div>
+              <span class="step-num">{{ forloop.index }}</span>
+              <div><h3>{{ s.title | escape }}</h3>{{ s.text | markdownify }}</div>
             </li>
-            <li class="reveal">
-              <span class="step-num">2</span>
-              <div><h3>Your first session</h3><p>We focus on your goals, background, and needs, and create a plan for how we can best work together to achieve the life you're looking for.</p></div>
-            </li>
-            <li class="reveal">
-              <span class="step-num">3</span>
-              <div><h3>Regular sessions</h3><p>60-minute video sessions, with family involved as the plan calls for and coordination with your medical team.</p></div>
-            </li>
+            {%- endfor %}
           </ol>
         </div>
 
-        <aside class="fact-card reveal" aria-label="Signs to watch for">
-          <h3>For parents: signs to watch for</h3>
+        <aside class="fact-card reveal" aria-label="{{ pr.signs_heading | escape }}">
+          <h3>{{ pr.signs_heading | escape }}</h3>
           <ul class="check-list">
-            <li>Skipping meals, rigid food rules, or cutting out food groups</li>
-            <li>Intense focus on weight and shape, or noticeable weight change</li>
-            <li>Eating in secret, or signs of bingeing or purging</li>
-            <li>Compulsive exercise, or withdrawing from friends and meals</li>
+            {%- for s in pr.signs %}
+            <li>{{ s | escape }}</li>
+            {%- endfor %}
           </ul>
-          <p class="note">
-            If your child is fainting, has chest pain, or you believe their health is in immediate danger,
-            call 911 or go to the nearest emergency room.
-          </p>
+          {%- if pr.emergency_note and pr.emergency_note != "" %}
+          <p class="note">{{ pr.emergency_note | escape }}</p>
+          {%- endif %}
         </aside>
 
       </div>
     </section>
 
     <!-- ============ PANEL 5: FEES & FAQ ============ -->
+    {%- assign fe = c.fees %}
     <section class="panel" id="fees">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal">Insurance &amp; questions</p>
-          <h2 class="reveal">Insurance and common questions</h2>
+          <p class="eyebrow reveal">{{ fe.eyebrow | escape }}</p>
+          <h2 class="reveal">{{ fe.heading | escape }}</h2>
         </div>
 
         <div class="fees-grid">
           <div class="fee-item reveal">
-            <h3>Insurance</h3>
-            <p>I'm in network with:</p>
+            <h3>{{ fe.insurance_heading | escape }}</h3>
+            <p>{{ fe.insurance_intro | escape }}</p>
             <ul>
-              <li>Aetna</li>
-              <li>Ascension Health Plan</li>
-              <li>CareFirst BlueCross BlueShield</li>
-              <li>Carelon Behavioral Health</li>
-              <li>Cigna</li>
-              <li>Curative</li>
-              <li>Kaiser Permanente of the Mid-Atlantic</li>
+              {%- for plan in fe.plans %}
+              <li>{{ plan | escape }}</li>
+              {%- endfor %}
             </ul>
-            <p>Your cost depends on your plan. You can get an instant estimate by adding your insurance on <a href="https://care.headway.co/providers/nicole-kennedy-2" target="_blank" rel="noopener">my Headway page</a>.</p>
-            <!-- OPTIONAL: add a self-pay rate here if she offers one. -->
+            {{ fe.insurance_note | markdownify }}
           </div>
 
           <div class="faq reveal">
+            {%- for q in fe.faqs %}
             <details>
-              <summary>Will I be involved in my teen's therapy?</summary>
-              <p>[[ANSWER IN HER WORDS: how parents are involved, and how confidentiality works for teens. e.g. "Parents are involved at the beginning and as needed, while teens keep a private space for some of the work."]]</p>
+              <summary>{{ q.question | escape }}</summary>
+              {{ q.answer | markdownify }}
             </details>
-            <details>
-              <summary>Do you offer online sessions?</summary>
-              <p>Yes. All of my sessions are online, by secure video, for clients located in Maryland.</p>
-            </details>
-            <details>
-              <summary>How long does treatment take?</summary>
-              <p>It varies from person to person. Recovery is often a process of months or longer, and we'll review progress together along the way.</p>
-            </details>
-            <details>
-              <summary>What is your cancellation policy?</summary>
-              <p>[[CANCELLATION POLICY, e.g. "Please give 24 hours' notice to avoid a late-cancellation fee."]]</p>
-            </details>
-            <details>
-              <summary>Do you work with adults too?</summary>
-              <p>Yes. I work with adolescents, adults, and families, for eating disorders as well as anxiety, depression, ADHD, and trauma.</p>
-            </details>
-            <details>
-              <summary>Do you take insurance?</summary>
-              <p>Yes. I'm in network with the plans listed here. You can check your estimated cost on <a href="https://care.headway.co/providers/nicole-kennedy-2" target="_blank" rel="noopener">my Headway page</a>.</p>
-            </details>
+            {%- endfor %}
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============ PANEL 6: CONTACT ============ -->
+    {%- assign ct = c.contact %}
+    {%- assign phone_digits = ct.phone | remove: " " | remove: "-" | remove: "(" | remove: ")" | remove: "." %}
     <section class="panel panel-photo bg-sage" id="contact">
-      <img class="panel-bg" src="images/bg-contact-leaves.jpg" alt="" loading="lazy" onerror="this.remove()">
+      {%- if ct.background and ct.background != "" %}
+      <img class="panel-bg" src="{% include img.html path=ct.background %}" alt="" loading="lazy" onerror="this.remove()">
+      {%- endif %}
       <div class="container contact-grid">
 
         <div class="glass">
-          <p class="eyebrow reveal">Contact</p>
-          <h2 class="reveal">Take the next step</h2>
-          <p class="reveal">
-            Send a message with any questions, or <a href="https://care.headway.co/providers/nicole-kennedy-2" target="_blank" rel="noopener">book a session through Headway</a>. I'll reply within [[RESPONSE TIME, e.g. 1 to 2 business days]].
-          </p>
+          <p class="eyebrow reveal">{{ ct.eyebrow | escape }}</p>
+          <h2 class="reveal">{{ ct.heading | escape }}</h2>
+          <div class="rich reveal">
+            {{ ct.intro | markdownify }}
+          </div>
 
           <ul class="contact-list reveal">
-            <li><strong>Phone</strong><a href="tel:[[PHONE NUMBER DIGITS ONLY]]">[[PHONE NUMBER]]</a></li>
-            <li><strong>Email</strong><a href="mailto:[[EMAIL ADDRESS]]">[[EMAIL ADDRESS]]</a></li>
-            <li><strong>Where</strong><span>Online, for clients anywhere in Maryland</span></li>
-            <li><strong>Hours</strong><span>[[OFFICE HOURS, e.g. Mon to Thu, 9am to 5pm]]</span></li>
+            {%- if ct.phone and ct.phone != "" %}
+            <li><strong>Phone</strong><a href="tel:{{ phone_digits | escape }}">{{ ct.phone | escape }}</a></li>
+            {%- endif %}
+            {%- if ct.email and ct.email != "" %}
+            <li><strong>Email</strong><a href="mailto:{{ ct.email | escape }}">{{ ct.email | escape }}</a></li>
+            {%- endif %}
+            {%- if ct.location and ct.location != "" %}
+            <li><strong>Where</strong><span>{{ ct.location | escape }}</span></li>
+            {%- endif %}
+            {%- if ct.hours and ct.hours != "" %}
+            <li><strong>Hours</strong><span>{{ ct.hours | escape }}</span></li>
+            {%- endif %}
           </ul>
 
-          <p class="note reveal">
-            Please don't include detailed health information in this form or by email.
-            We can talk through details privately once we connect.
-          </p>
+          {%- if ct.privacy_note and ct.privacy_note != "" %}
+          <p class="note reveal">{{ ct.privacy_note | escape }}</p>
+          {%- endif %}
         </div>
 
         <!--
@@ -335,21 +314,16 @@
     <div class="container">
 
       <div class="crisis">
-        <h3>If you or someone you know is in crisis</h3>
-        <p>
-          In the U.S., call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline), or call <strong>911</strong> for a medical emergency.
-          This website and its form are not monitored for emergencies.
-        </p>
-        <!-- OPTIONAL: add an eating disorder helpline here after confirming the number is current. -->
+        <h3>{{ c.footer.crisis_heading | escape }}</h3>
+        {{ c.footer.crisis_text | markdownify }}
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; <span id="year">2026</span> Nicole Kennedy, LCSW-C. All rights reserved.</p>
+        <p>&copy; <span id="year">{{ site.time | date: "%Y" }}</span> {{ p.name | escape }}, {{ p.credentials | escape }}. All rights reserved.</p>
         <p class="small">
-          Licensed Clinical Social Worker in Maryland, License #[[LICENSE NUMBER]].
+          Licensed Clinical Social Worker in Maryland, License #{{ p.license_number | escape }}.
           The information on this site is for general education and is not a substitute for professional care.
         </p>
-        <!-- OPTIONAL: add Privacy Policy / Terms links once those pages exist. -->
       </div>
     </div>
   </footer>

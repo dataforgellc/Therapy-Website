@@ -1,0 +1,142 @@
+# All editable website text and photos.
+# This file is edited through Pages CMS (see .pages.yml). index.html reads from it.
+# Fields marked "rich text" use Markdown: **bold**, *italics*, [link text](https://...)
+
+seo:
+  title: "Nicole Kennedy, LCSW-C | Online Eating Disorder Therapy in Maryland"
+  description: "Nicole Kennedy, LCSW-C, offers online therapy in Maryland for eating disorders, anxiety, depression, ADHD and trauma, for adolescents, adults and families. 23 years of experience. In network with major insurance plans."
+
+profile:
+  name: "Nicole Kennedy"
+  credentials: "LCSW-C"
+  license_number: "[[LICENSE NUMBER]]"
+  booking_url: "https://care.headway.co/providers/nicole-kennedy-2"
+
+hero:
+  eyebrow: "Licensed Clinical Social Worker"
+  lead: "Eating disorder therapy for adolescents, adults, and families, with care that is warm, collaborative, and grounded in evidence."
+  highlights:
+    - "Online, across Maryland"
+    - "23 years of experience"
+    - "Accepting new clients"
+  book_button: "Book a session"
+  message_button: "Send a message"
+  photo: "/images/therapist.jpg"
+  photo_alt: "Portrait of Nicole Kennedy"
+
+about:
+  eyebrow: "About"
+  heading: "Hello, I'm Nicole."
+  bio: |-
+    I'm a licensed clinical social worker with more than 20 years of experience treating complex concerns, including eating disorders, trauma, and ADHD. I work with adolescents, adults, and families.
+
+    My approach is egalitarian, strengths-based, and collaborative. You are the expert on you. I show up to both learn and teach, and I'm committed to helping you get better, whatever that looks like for you. I draw from a number of approaches, including CBT-E, DBT, IFS and many other acronyms, because everyone has different needs and deserves a tailored approach.
+
+    I earned my Master of Social Work at the University of Michigan after completing my undergraduate degree in Social Work at Salisbury University. I've worked in college counseling centers, eating disorder treatment centers, and an outpatient medical clinic.
+  background: "/images/bg-about-room.jpg"
+  facts_heading: "At a glance"
+  facts:
+    - label: "Licensed in"
+      value: "Maryland (LCSW-C), License #[[LICENSE NUMBER]]"
+    - label: "Ages served"
+      value: "Adolescents and adults, plus parents and families"
+    - label: "Education"
+      value: |-
+        MSW, University of Michigan
+        Social Work, Salisbury University
+    - label: "Approaches"
+      value: "CBT and CBT-E, Family-Based Treatment, DBT, ACT, IFS, ERP, Motivational Interviewing"
+    - label: "Experience"
+      value: "23 years"
+    - label: "My style"
+      value: "Open-minded, affirming, warm"
+
+help:
+  eyebrow: "How I help"
+  heading: "Care that fits you and your family"
+  background: "/images/bg-help-desk.jpg"
+  services:
+    - title: "Individual therapy"
+      text: "A steady, supportive space for teens and adults to work on eating disorders, anxiety, depression, ADHD, and trauma."
+      image: "/images/card-individual-journal.jpg"
+      image_alt: "An open reflection journal and a cup of coffee on a wooden table"
+    - title: "Family therapy & FBT"
+      text: "Family therapy and Family-Based Treatment for eating disorders, where parents join the team and learn how to support recovery at home."
+      image: "/images/card-family-meal.jpg"
+      image_alt: "A parent and child sharing breakfast at the kitchen table"
+    - title: "Online sessions"
+      text: "All sessions are 60 minutes by secure video, for clients anywhere in Maryland, so therapy fits around school, work, and family life."
+      image: "/images/card-online-sessions.jpg"
+      image_alt: "A mother and daughter looking at a laptop together at home"
+  concerns:
+    - "Anorexia"
+    - "Bulimia"
+    - "Binge eating"
+    - "Anxiety"
+    - "Depression"
+    - "ADD/ADHD"
+    - "Trauma"
+    - "Family & relationship issues"
+    - "Women's issues"
+
+process:
+  eyebrow: "Working together"
+  heading: "What to expect"
+  background: "/images/bg-process-sunlight.jpg"
+  steps:
+    - title: "Reach out or book online"
+      text: "Send a message below, or [book a session directly through Headway](https://care.headway.co/providers/nicole-kennedy-2)."
+    - title: "Your first session"
+      text: "We focus on your goals, background, and needs, and create a plan for how we can best work together to achieve the life you're looking for."
+    - title: "Regular sessions"
+      text: "60-minute video sessions, with family involved as the plan calls for and coordination with your medical team."
+  signs_heading: "For parents: signs to watch for"
+  signs:
+    - "Skipping meals, rigid food rules, or cutting out food groups"
+    - "Intense focus on weight and shape, or noticeable weight change"
+    - "Eating in secret, or signs of bingeing or purging"
+    - "Compulsive exercise, or withdrawing from friends and meals"
+  emergency_note: "If your child is fainting, has chest pain, or you believe their health is in immediate danger, call 911 or go to the nearest emergency room."
+
+fees:
+  eyebrow: "Insurance & questions"
+  heading: "Insurance and common questions"
+  insurance_heading: "Insurance"
+  insurance_intro: "I'm in network with:"
+  plans:
+    - "Aetna"
+    - "Ascension Health Plan"
+    - "CareFirst BlueCross BlueShield"
+    - "Carelon Behavioral Health"
+    - "Cigna"
+    - "Curative"
+    - "Kaiser Permanente of the Mid-Atlantic"
+  insurance_note: "Your cost depends on your plan. You can get an instant estimate by adding your insurance on [my Headway page](https://care.headway.co/providers/nicole-kennedy-2)."
+  faqs:
+    - question: "Will I be involved in my teen's therapy?"
+      answer: "[[ANSWER IN HER WORDS: how parents are involved, and how confidentiality works for teens. e.g. \"Parents are involved at the beginning and as needed, while teens keep a private space for some of the work.\"]]"
+    - question: "Do you offer online sessions?"
+      answer: "Yes. All of my sessions are online, by secure video, for clients located in Maryland."
+    - question: "How long does treatment take?"
+      answer: "It varies from person to person. Recovery is often a process of months or longer, and we'll review progress together along the way."
+    - question: "What is your cancellation policy?"
+      answer: "[[CANCELLATION POLICY, e.g. \"Please give 24 hours' notice to avoid a late-cancellation fee.\"]]"
+    - question: "Do you work with adults too?"
+      answer: "Yes. I work with adolescents, adults, and families, for eating disorders as well as anxiety, depression, ADHD, and trauma."
+    - question: "Do you take insurance?"
+      answer: "Yes. I'm in network with the plans listed here. You can check your estimated cost on [my Headway page](https://care.headway.co/providers/nicole-kennedy-2)."
+
+contact:
+  eyebrow: "Contact"
+  heading: "Take the next step"
+  intro: "Send a message with any questions, or [book a session through Headway](https://care.headway.co/providers/nicole-kennedy-2). I'll reply within [[RESPONSE TIME, e.g. 1 to 2 business days]]."
+  phone: "[[PHONE NUMBER]]"
+  email: "[[EMAIL ADDRESS]]"
+  location: "Online, for clients anywhere in Maryland"
+  hours: "[[OFFICE HOURS, e.g. Mon to Thu, 9am to 5pm]]"
+  privacy_note: "Please don't include detailed health information in this form or by email. We can talk through details privately once we connect."
+  background: "/images/bg-contact-leaves.jpg"
+
+footer:
+  crisis_heading: "If you or someone you know is in crisis"
+  crisis_text: "In the U.S., call or text **988** (Suicide & Crisis Lifeline), or call **911** for a medical emergency. This website and its form are not monitored for emergencies."

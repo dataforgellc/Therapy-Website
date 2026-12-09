@@ -1,0 +1,306 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/)
+# Defines the editing form the client sees. Everything she edits is saved to _data/content.yml.
+# Only the fields listed here are editable; the layout, styling and code are not exposed.
+
+media:
+  input: images
+  output: /images
+  categories: [image]
+  rename: safe
+
+content:
+  - name: website
+    label: Website text & photos
+    type: file
+    path: _data/content.yml
+    icon: file-text
+    fields:
+
+      # ---------- TOP OF PAGE ----------
+      - name: profile
+        label: Your details
+        type: object
+        description: Used in several places across the page.
+        fields:
+          - name: name
+            label: Your name
+            type: string
+            required: true
+          - name: credentials
+            label: Credentials
+            type: string
+            description: Shown after your name, e.g. LCSW-C
+          - name: license_number
+            label: License number
+            type: string
+            description: Shown in the footer. Also update the "Licensed in" line under About > At a glance.
+          - name: booking_url
+            label: Booking link
+            type: string
+            description: Where the "Book a session" button goes (your Headway page).
+            pattern:
+              regex: '^https?://'
+              message: Must be a full web address starting with https://
+
+      - name: hero
+        label: Top of page
+        type: object
+        fields:
+          - name: eyebrow
+            label: Small heading above your name
+            type: string
+          - name: lead
+            label: Intro sentence
+            type: text
+            description: One or two sentences under your name.
+          - name: highlights
+            label: Quick facts (bubbles)
+            type: string
+            list: { max: 4 }
+            description: Short phrases shown as rounded bubbles, e.g. "Accepting new clients". Three works best.
+          - name: book_button
+            label: Booking button text
+            type: string
+          - name: message_button
+            label: Message button text
+            type: string
+          - name: photo
+            label: Portrait photo
+            type: image
+            description: A portrait-shaped photo (taller than wide), at least 800 x 1000 pixels.
+          - name: photo_alt
+            label: Photo description
+            type: string
+            description: Describes the photo for screen readers, e.g. "Portrait of Nicole Kennedy".
+
+      # ---------- ABOUT ----------
+      - name: about
+        label: About
+        type: object
+        fields:
+          - name: eyebrow
+            label: Small heading
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: bio
+            label: Bio
+            type: rich-text
+            description: Keep it to about three short paragraphs so it fits on one screen.
+          - name: facts_heading
+            label: Side card heading
+            type: string
+          - name: facts
+            label: Side card facts
+            type: object
+            list:
+              max: 8
+              collapsible:
+                collapsed: true
+                summary: '{label}'
+            fields:
+              - name: label
+                label: Label
+                type: string
+              - name: value
+                label: Text
+                type: text
+                description: Press Enter to start a new line.
+          - name: background
+            label: Background photo
+            type: image
+            description: A wide, calm photo. Text sits on top of it.
+
+      # ---------- HOW I HELP ----------
+      - name: help
+        label: How I help
+        type: object
+        fields:
+          - name: eyebrow
+            label: Small heading
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: services
+            label: Service cards
+            type: object
+            list:
+              min: 1
+              max: 3
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            description: Up to three cards.
+            fields:
+              - name: title
+                label: Title
+                type: string
+              - name: text
+                label: Description
+                type: text
+                description: One or two sentences.
+              - name: image
+                label: Photo
+                type: image
+                description: A landscape photo.
+              - name: image_alt
+                label: Photo description
+                type: string
+                description: Describes the photo for screen readers.
+          - name: concerns
+            label: Concerns I work with
+            type: string
+            list: true
+            description: Short tags shown below the cards.
+          - name: background
+            label: Background photo
+            type: image
+
+      # ---------- WORKING TOGETHER ----------
+      - name: process
+        label: Working together
+        type: object
+        fields:
+          - name: eyebrow
+            label: Small heading
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: steps
+            label: Steps
+            type: object
+            list:
+              min: 1
+              max: 4
+              collapsible:
+                collapsed: true
+                summary: '{index}. {title}'
+            description: Numbered automatically.
+            fields:
+              - name: title
+                label: Step title
+                type: string
+              - name: text
+                label: Step description
+                type: rich-text
+          - name: signs_heading
+            label: Side card heading
+            type: string
+          - name: signs
+            label: Signs to watch for
+            type: string
+            list: true
+          - name: emergency_note
+            label: Emergency note
+            type: text
+          - name: background
+            label: Background photo
+            type: image
+
+      # ---------- INSURANCE & FAQS ----------
+      - name: fees
+        label: Insurance & FAQs
+        type: object
+        fields:
+          - name: eyebrow
+            label: Small heading
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: insurance_heading
+            label: Insurance box heading
+            type: string
+          - name: insurance_intro
+            label: Text above the plan list
+            type: string
+          - name: plans
+            label: Insurance plans
+            type: string
+            list: true
+          - name: insurance_note
+            label: Text below the plan list
+            type: rich-text
+            description: You can also mention a self-pay rate here.
+          - name: faqs
+            label: Questions & answers
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{question}'
+            fields:
+              - name: question
+                label: Question
+                type: string
+              - name: answer
+                label: Answer
+                type: rich-text
+
+      # ---------- CONTACT ----------
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - name: eyebrow
+            label: Small heading
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: intro
+            label: Intro text
+            type: rich-text
+          - name: phone
+            label: Phone number
+            type: string
+            description: Written the way you want it shown, e.g. (410) 555-0123. Leave empty to hide.
+          - name: email
+            label: Email address
+            type: string
+            description: Leave empty to hide.
+          - name: location
+            label: Where
+            type: string
+          - name: hours
+            label: Hours
+            type: string
+            description: Leave empty to hide.
+          - name: privacy_note
+            label: Privacy note
+            type: text
+            description: Shown under your contact details.
+          - name: background
+            label: Background photo
+            type: image
+
+      # ---------- FOOTER ----------
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - name: crisis_heading
+            label: Crisis box heading
+            type: string
+          - name: crisis_text
+            label: Crisis box text
+            type: rich-text
+            description: Please double-check any phone numbers before saving.
+
+      # ---------- SEARCH ENGINES ----------
+      - name: seo
+        label: Search engines (Google)
+        type: object
+        description: What shows in the browser tab and in Google results.
+        fields:
+          - name: title
+            label: Page title
+            type: string
+            options: { maxlength: 70 }
+          - name: description
+            label: Short description
+            type: text
+            options: { maxlength: 300 }

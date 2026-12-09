@@ -1,0 +1,7 @@
+# GitHub Pages builds this site with Jekyll. index.html is filled in from _data/content.yml.
+# Keep working notes and docs out of the published site.
+markdown: kramdown
+exclude:
+  - README.md
+  - intro.md
+  - "Tharepist Websites"

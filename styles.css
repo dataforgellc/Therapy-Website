@@ -271,6 +271,8 @@ p { margin: 0 0 1.1em; }
   padding: 2rem 2.2rem;
 }
 .glass > :last-child { margin-bottom: 0; }
+/* Blocks of editor-written text (Markdown turned into paragraphs) */
+.rich > :last-child { margin-bottom: 0; }
 .section-head.glass { padding: 1.4rem 2rem; margin-bottom: 1.6rem; }
 .tag-list.glass { padding: 1rem 1.4rem; border-radius: 28px; margin-top: 1.6rem; }
 
