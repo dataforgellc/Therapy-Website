@@ -40,3 +40,7 @@ Anorexia therapist
 Bulimia counseling
 Eating disorder treatment
 Virtual eating disorder therapy
+
+## Questions
+
+Would you like us to show your rates on the website and if so how are those calculated, would it be different per insurance etc.
