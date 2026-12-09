@@ -3,6 +3,7 @@
 ---
 {%- assign c = site.data.content -%}
 {%- assign p = c.profile -%}
+{%- assign phone_digits = c.contact.phone | remove: " " | remove: "-" | remove: "(" | remove: ")" | remove: "." -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -75,8 +76,10 @@
           {%- endif %}
 
           <div class="hero-actions reveal">
-            <a class="btn" href="{{ p.booking_url | escape }}" target="_blank" rel="noopener">{{ h.book_button | escape }}</a>
-            <a class="btn btn-outline" href="#contact">{{ h.message_button | escape }}</a>
+            <a class="btn" href="#contact">{{ h.book_button | escape }}</a>
+            {%- if c.contact.phone and c.contact.phone != "" %}
+            <a class="btn btn-outline" href="tel:{{ phone_digits | escape }}">{{ h.call_button | escape }} {{ c.contact.phone | escape }}</a>
+            {%- endif %}
           </div>
         </div>
 
@@ -230,7 +233,6 @@
 
     <!-- ============ PANEL 6: CONTACT ============ -->
     {%- assign ct = c.contact %}
-    {%- assign phone_digits = ct.phone | remove: " " | remove: "-" | remove: "(" | remove: ")" | remove: "." %}
     <section class="panel panel-photo bg-sage" id="contact">
       {%- if ct.background and ct.background != "" %}
       <img class="panel-bg" src="{% include img.html path=ct.background %}" alt="" loading="lazy" onerror="this.remove()">

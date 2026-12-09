@@ -34,13 +34,6 @@ content:
             label: License number
             type: string
             description: Shown in the footer. Also update the "Licensed in" line under About > At a glance.
-          - name: booking_url
-            label: Booking link
-            type: string
-            description: Where the "Book a session" button goes (your Headway page).
-            pattern:
-              regex: '^https?://'
-              message: Must be a full web address starting with https://
 
       - name: hero
         label: Top of page
@@ -59,11 +52,13 @@ content:
             list: { max: 4 }
             description: Short phrases shown as rounded bubbles, e.g. "Accepting new clients". Three works best.
           - name: book_button
-            label: Booking button text
+            label: Main button text
             type: string
-          - name: message_button
-            label: Message button text
+            description: Takes visitors down to the contact section.
+          - name: call_button
+            label: Call button text
             type: string
+            description: Shown before your phone number, e.g. "Call" makes "Call (443) 273-5333". Hidden if the phone number under Contact is empty.
           - name: photo
             label: Portrait photo
             type: image

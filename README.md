@@ -51,12 +51,14 @@ Live site updates in ~1 minute    <──┘
 
 Placeholders in double square brackets are still in `content.yml`. Fill them in through the editor, or search the repo for `[[`:
 
-- [ ] License number (in **Your details**, and the "Licensed in" fact under **About**)
+- [x] License number (11939, from her Psychology Today profile)
 - [ ] Portrait photo (**Top of page > Portrait photo**). Until it's uploaded, a dashed "Photo goes here" box shows
-- [ ] Phone, email, office hours and reply time (**Contact**)
+- [x] Phone: (443) 273-5333, from Psychology Today. Confirm it's her own line, not a Psychology Today forwarding number
+- [ ] Email, office hours and reply time (**Contact**)
 - [ ] FAQ answers: involving parents in teen therapy, and cancellation policy
 - [ ] Formspree form ID (developer, step 4 above)
-- [ ] Optional: a self-pay rate (**Insurance & FAQs > Text below the plan list**)
+- [x] Self-pay rate ($140) and payment methods
+- [ ] Confirm insurance list: which plans is she in network with *directly*? If her in-network status came through Headway, it may not apply without it. (Psychology Today also lists Kaiser as out-of-network and doesn't list Cigna.)
 - [ ] Optional: an eating disorder helpline in the footer, after confirming the number is current
 
 ## Things to review before going live
