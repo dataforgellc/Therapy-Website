@@ -35,6 +35,23 @@
     });
   }
 
+  // "Email me": on computers, show a choice of Gmail / Outlook / Yahoo / email app instead of
+  // following the mailto link, which opens a blank window when no email program is set up.
+  // Phones and tablets (touch screens) handle mailto well, so they keep the direct link.
+  var emailToggle = document.querySelector(".email-toggle");
+  var emailOptions = document.getElementById("email-options");
+  var isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  if (emailToggle && emailOptions && !isTouch) {
+    emailToggle.setAttribute("role", "button");
+    emailToggle.setAttribute("aria-expanded", "false");
+    emailToggle.addEventListener("click", function (e) {
+      e.preventDefault();
+      var open = emailOptions.hidden;
+      emailOptions.hidden = !open;
+      emailToggle.setAttribute("aria-expanded", String(open));
+    });
+  }
+
   // "Copy" buttons: copy the text of the element named in data-copy, then confirm
   document.querySelectorAll(".copy-btn[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {

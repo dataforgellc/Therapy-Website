@@ -269,6 +269,7 @@
         <!-- Direct contact card. No form service: visitors email or call her directly.
              "Email me" opens the visitor's own email app with her address and subject filled in. -->
         {%- assign mail_subject = ct.email_subject | url_encode | replace: "+", "%20" %}
+        {%- assign mail_to = ct.email | url_encode %}
         <div class="contact-card reveal">
           <h3>{{ ct.card_heading | escape }}</h3>
           {%- if ct.card_text and ct.card_text != "" %}
@@ -283,7 +284,17 @@
           {%- endif %}
 
           {%- if ct.email and ct.email != "" %}
-          <a class="btn btn-block" href="mailto:{{ ct.email | escape }}?subject={{ mail_subject }}">{{ ct.email_button | escape }}</a>
+          <!-- On computers, script.js turns this into a menu (Gmail / Outlook / Yahoo / email app),
+               because a plain mailto link opens a blank window when no email program is set up.
+               On phones, and without JavaScript, it opens the mail app directly. -->
+          <a class="btn btn-block email-toggle" href="mailto:{{ ct.email | escape }}?subject={{ mail_subject }}" aria-controls="email-options">{{ ct.email_button | escape }}</a>
+          <div class="email-options" id="email-options" hidden>
+            <p>Write to me using:</p>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ mail_to }}&amp;su={{ mail_subject }}" target="_blank" rel="noopener">Gmail</a>
+            <a href="https://outlook.live.com/mail/0/deeplink/compose?to={{ mail_to }}&amp;subject={{ mail_subject }}" target="_blank" rel="noopener">Outlook</a>
+            <a href="https://compose.mail.yahoo.com/?to={{ mail_to }}&amp;subject={{ mail_subject }}" target="_blank" rel="noopener">Yahoo Mail</a>
+            <a href="mailto:{{ ct.email | escape }}?subject={{ mail_subject }}">Your email app</a>
+          </div>
           <div class="copy-row">
             <span class="copy-text" id="contact-email">{{ ct.email | escape }}</span>
             <button class="copy-btn" type="button" data-copy="#contact-email" aria-label="Copy email address">Copy</button>
